@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>پنل سارا — پرونده مشتری‌های لدورا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf5f2; --surface:#ffffff; --surface-2:#f6ebe6;
+    --ink:#33222b; --ink-soft:#7a5f6d; --line:#ecd9d2;
+    --rose:#b03060; --rose-deep:#8c2349; --rose-soft:#fbe9ef;
+    --gold:#c08a2d; --gold-soft:#fbf0da;
+    --green:#2e7d5b; --green-soft:#e3f2ea;
+    --red:#b3372f; --red-soft:#fae7e4;
+    --shadow:0 10px 30px rgba(140,35,73,.08); --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1419; --surface:#2a1d24; --surface-2:#33242d;
+      --ink:#f6e9ee; --ink-soft:#c9a9b6; --line:#4a3340;
+      --rose:#e77ba4; --rose-deep:#f2a0bf; --rose-soft:#3d2431;
+      --gold:#e0aa4e; --gold-soft:#3a2f1c;
+      --green:#6fce9f; --green-soft:#1e3529;
+      --red:#ef8d84; --red-soft:#3d2320;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.75}
+  button,input,select,textarea{font-family:inherit;font-size:1rem;color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"]),textarea{min-height:2.75rem}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--rose);outline-offset:2px;border-radius:8px}
+  .wrap{max-width:1240px;margin:0 auto;padding:20px 16px 64px}
+  .topbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px}
+  .topbar h1{font-size:1.65rem;font-weight:900;margin:0;line-height:1.3}
+  .topbar p{margin:2px 0 0;color:var(--ink-soft);font-size:.95rem}
+  .btn{border:none;border-radius:14px;padding:10px 20px;font-weight:800;display:inline-flex;align-items:center;gap:8px;justify-content:center;transition:transform .15s ease, background .15s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-rose{background:var(--rose);color:#fff}
+  .btn-rose:hover{background:var(--rose-deep)}
+  .btn-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--rose);color:var(--rose)}
+  .btn-small{padding:6px 14px;font-size:.88rem;border-radius:11px;min-height:2.4rem}
+  @media (prefers-color-scheme: dark){ .btn-rose{color:#241118} }
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .stat .num{font-size:1.55rem;font-weight:900;line-height:1.2;color:var(--rose-deep)}
+  .stat .lbl{color:var(--ink-soft);font-size:.88rem;font-weight:500}
+  .stat.gold .num{color:var(--gold)} .stat.green .num{color:var(--green)} .stat.plain .num{color:var(--ink)} .stat.red .num{color:var(--red)}
+  /* صف کارهای امروز */
+  .queue{background:var(--surface);border:1.5px solid var(--gold);border-radius:22px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:20px}
+  .queue h2{margin:0 0 4px;font-size:1.2rem;font-weight:900}
+  .queue .sub{color:var(--ink-soft);font-size:.9rem;margin:0 0 12px}
+  .task{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;background:var(--bg)}
+  .task .t-title{font-weight:800}
+  .task .t-why{color:var(--ink-soft);font-size:.87rem;width:100%}
+  .task.overdue{border-color:var(--red);background:var(--red-soft)}
+  .task .go{margin-inline-start:auto}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .toolbar .search{flex:1 1 240px}
+  .toolbar input[type="search"],.toolbar select{width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}
+  .toolbar select{flex:0 1 190px}
+  .layout{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+  .list-col{display:flex;flex-direction:column;gap:10px}
+  .client-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px 16px;text-align:right;width:100%;box-shadow:var(--shadow);display:block}
+  .client-card:hover{border-color:var(--rose)}
+  .client-card.active{border-color:var(--rose);background:var(--rose-soft)}
+  .client-card .row1{display:flex;align-items:center;gap:12px}
+  .avatar{width:48px;height:48px;border-radius:50%;flex:0 0 48px;background:var(--rose);color:#fff;font-weight:900;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+  @media (prefers-color-scheme: dark){ .avatar{color:#241118} }
+  .client-card .name{font-weight:800;font-size:1.05rem;line-height:1.4}
+  .client-card .meta{color:var(--ink-soft);font-size:.85rem;line-height:1.5}
+  .client-card .row2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;line-height:1.9;background:var(--surface-2);color:var(--ink-soft)}
+  .chip.rose{background:var(--rose-soft);color:var(--rose-deep)}
+  .chip.gold{background:var(--gold-soft);color:var(--gold)}
+  .chip.green{background:var(--green-soft);color:var(--green)}
+  .chip.red{background:var(--red-soft);color:var(--red)}
+  .empty{background:var(--surface);border:2px dashed var(--line);border-radius:var(--radius);padding:38px 22px;text-align:center;color:var(--ink-soft)}
+  .empty .big{font-size:2.4rem;line-height:1}
+  .empty h3{color:var(--ink);margin:10px 0 4px;font-size:1.15rem}
+  .empty p{margin:0 0 16px;font-size:.93rem}
+  .detail{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+  .detail-head{padding:22px 24px 0}
+  .detail-head .row1{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+  .detail-head .avatar{width:62px;height:62px;flex-basis:62px;font-size:1.5rem}
+  .detail-head h2{margin:0;font-size:1.45rem;font-weight:900;line-height:1.35}
+  .detail-head .sub{color:var(--ink-soft);font-size:.92rem}
+  .detail-head .actions{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+  .spec{background:var(--surface-2);border-radius:14px;padding:10px 14px}
+  .spec .k{font-size:.8rem;color:var(--ink-soft);font-weight:500}
+  .spec .v{font-weight:800;font-size:.98rem;line-height:1.5;word-break:break-word}
+  .spec .v a{color:var(--rose-deep);text-decoration:none}
+  .trust-note{margin-top:14px;background:var(--green-soft);color:var(--green);border-radius:14px;padding:10px 14px;font-size:.9rem;font-weight:700}
+  .tabs{display:flex;gap:4px;overflow-x:auto;padding:16px 16px 0;border-bottom:2px solid var(--line);scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{border:none;background:transparent;color:var(--ink-soft);font-weight:800;font-size:.95rem;padding:10px 16px;border-radius:12px 12px 0 0;white-space:nowrap;min-height:2.9rem;border-bottom:3px solid transparent;margin-bottom:-2px}
+  .tab.active{color:var(--rose-deep);border-bottom-color:var(--rose)}
+  .tab .badge{background:var(--red);color:#fff;border-radius:999px;font-size:.72rem;padding:0 7px;margin-inline-start:5px;line-height:1.8;display:inline-block;font-weight:800}
+  .pane{padding:22px 24px 28px;display:none}
+  .pane.active{display:block}
+  .pane h3{font-size:1.12rem;font-weight:900;margin:22px 0 10px}
+  .pane h3:first-child{margin-top:0}
+  .pane p.note{color:var(--ink-soft);font-size:.92rem;margin:0 0 12px}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .kv .item{border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+  .kv .k{font-size:.8rem;color:var(--ink-soft)}
+  .kv .v{font-weight:700;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+  .long-text{border:1px solid var(--line);border-radius:14px;padding:14px 16px;white-space:pre-wrap;line-height:1.9;background:var(--bg);word-break:break-word}
+  .long-text.rose-bg{background:var(--rose-soft);border-color:transparent}
+  /* امتیازها */
+  .score-hero{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:var(--rose-soft);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+  .score-hero .big-score{font-size:2.6rem;font-weight:900;color:var(--rose-deep);line-height:1.1}
+  .score-hero .lbl{color:var(--rose-deep);font-weight:700;font-size:.9rem}
+  .score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+  .score-item{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .score-item .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .score-item .nm{font-weight:800}
+  .score-item .vl{font-weight:900;color:var(--rose-deep)}
+  .bar{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+  .bar i{display:block;height:100%;border-radius:999px;background:var(--rose)}
+  .bar i.good{background:var(--green)} .bar i.mid{background:var(--gold)} .bar i.low{background:var(--red)}
+  .band{font-size:.8rem;font-weight:700}
+  .band.good{color:var(--green)} .band.mid{color:var(--gold)} .band.low{color:var(--red)}
+  .score-item .say{font-size:.86rem;color:var(--ink-soft);line-height:1.6}
+  .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+  .media-grid figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2)}
+  .media-grid img,.media-grid video{width:100%;height:130px;object-fit:cover;display:block}
+  .media-grid figcaption{font-size:.78rem;color:var(--ink-soft);padding:5px 9px;line-height:1.5}
+  .upload-box{border:2px dashed var(--line);border-radius:14px;padding:16px;text-align:center;color:var(--ink-soft);font-size:.92rem;margin-top:12px}
+  .upload-box label{display:inline-flex;align-items:center;gap:8px;background:var(--rose);color:#fff;font-weight:800;border-radius:12px;padding:10px 18px;cursor:pointer;min-height:2.75rem}
+  @media (prefers-color-scheme: dark){ .upload-box label{color:#241118} }
+  .upload-box input{display:none}
+  .routine{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .routine .slot{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .routine .slot h4{margin:0 0 8px;font-size:1rem;color:var(--rose-deep)}
+  .routine ol{margin:0;padding-inline-start:20px;line-height:2}
+  .routine .none{color:var(--ink-soft);font-size:.9rem}
+  /* پک‌ها */
+  .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .pack{border:1.5px solid var(--line);border-radius:18px;padding:16px}
+  .pack.hero{border-color:var(--rose);background:var(--rose-soft)}
+  .pack h4{margin:0 0 4px;font-size:1.05rem}
+  .pack .who{font-size:.86rem;color:var(--ink-soft);margin:0 0 8px}
+  .pack ul{margin:0 0 10px;padding-inline-start:18px;line-height:1.9;font-size:.93rem}
+  .pack .pr{font-weight:900;font-size:1.15rem;color:var(--rose-deep)}
+  .pack .old{color:var(--ink-soft);text-decoration:line-through;font-size:.9rem}
+  .pack .save{color:var(--green);font-weight:800;font-size:.88rem}
+  .pack .inst{font-size:.86rem;color:var(--ink-soft)}
+  .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .timeline .step{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .timeline .step .d{font-weight:900;color:var(--rose-deep)}
+  .timeline .step p{margin:4px 0 0;font-size:.9rem;color:var(--ink-soft)}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+  table{width:100%;border-collapse:collapse;min-width:520px;background:var(--surface)}
+  th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);font-size:.94rem;vertical-align:top}
+  th{background:var(--surface-2);font-weight:800;color:var(--ink-soft);font-size:.85rem}
+  tr:last-child td{border-bottom:none}
+  td .pname{font-weight:800}
+  .total-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .total-bar .t{flex:1 1 170px;background:var(--rose-soft);border-radius:14px;padding:12px 16px}
+  .total-bar .t .k{font-size:.82rem;color:var(--rose-deep);font-weight:700}
+  .total-bar .t .v{font-size:1.25rem;font-weight:900;color:var(--rose-deep)}
+  .inst-progress{height:12px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+  .inst-progress i{display:block;height:100%;background:var(--green);border-radius:999px}
+  .qa{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+  .qa .q{font-weight:800}
+  .qa .a{margin-top:6px;white-space:pre-wrap}
+  .qa .a.pending{color:var(--red);font-weight:700}
+  .qa .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .qa .date{color:var(--ink-soft);font-size:.82rem;margin-inline-start:auto}
+  .qa textarea{width:100%;margin-top:8px}
+  /* پیگیری */
+  .fu{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+  .fu.done{opacity:.65}
+  .fu .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .fu .when{font-weight:900;color:var(--rose-deep)}
+  .fu .title{font-weight:800}
+  .fu .tpl{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin-top:8px;font-size:.93rem;white-space:pre-wrap;line-height:1.9}
+  .fu .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .mini-form{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;background:var(--bg);display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .mini-form .full{grid-column:1/-1}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:.85rem;font-weight:700;color:var(--ink-soft)}
+  .field input,.field select,.field textarea{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:9px 13px;width:100%}
+  .field textarea{resize:vertical;min-height:5.2rem;line-height:1.8}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--rose);outline:none}
+  .score-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .modal-back{position:fixed;inset:0;background:rgba(30,10,20,.55);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 12px}
+  .modal-back.open{display:flex}
+  .modal{background:var(--surface);border-radius:22px;max-width:760px;width:100%;padding:26px 24px 30px;box-shadow:0 24px 60px rgba(0,0,0,.3);margin:auto 0}
+  .modal h2{margin:0 0 4px;font-size:1.35rem;font-weight:900}
+  .modal .hint{color:var(--ink-soft);font-size:.9rem;margin:0 0 18px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form-grid .full{grid-column:1/-1}
+  .form-sec{grid-column:1/-1;font-weight:900;color:var(--rose-deep);font-size:1.02rem;margin-top:10px;padding-top:14px;border-top:1.5px dashed var(--line)}
+  .form-sec:first-child{border-top:none;margin-top:0;padding-top:0}
+  .check-row{display:flex;flex-wrap:wrap;gap:8px}
+  .check-row label{display:inline-flex;align-items:center;gap:7px;background:var(--surface-2);border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:600;cursor:pointer;min-height:2.5rem}
+  .check-row input{width:19px;height:19px;accent-color:var(--rose)}
+  .modal .foot{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .modal .foot .btn{flex:1 1 180px}
+  .toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%) translateY(90px);background:var(--ink);color:var(--bg);font-weight:800;border-radius:14px;padding:12px 22px;z-index:80;transition:transform .3s ease;box-shadow:0 14px 34px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+  .toast.show{transform:translateX(50%) translateY(0)}
+  .detail-empty{padding:60px 24px;text-align:center;color:var(--ink-soft)}
+  .detail-empty .big{font-size:2.6rem}
+  .detail-empty h3{color:var(--ink);margin:8px 0 4px}
+  .detail-empty p{margin:0;font-size:.94rem}
+  .src{font-size:.8rem;color:var(--ink-soft)}
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .layout{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    .detail-head .actions{margin-inline-start:0}
+    .pane{padding:18px 16px 24px}
+    .detail-head{padding:18px 16px 0}
+    .topbar h1{font-size:1.4rem}
+    .task .go{margin-inline-start:0}
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;scroll-behavior:auto !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div>
+      <h1>پنل فروش سارا — پرونده مشتری‌های لدورا 💄</h1>
+      <p>آنالیز رایگانه؛ پول از گزارش حرفه‌ای، روتین کامل، پک و پیگیری درمیاد. این پنل هر روز بهت می‌گه دقیقاً به کی، چی بگی.</p>
+    </div>
+    <button class="btn btn-rose" id="btnNew" type="button">＋ مشتری جدید</button>
+  </header>
+
+  <section class="stats" aria-label="داشبورد درآمد">
+    <div class="stat plain"><div class="num" id="stClients">۰</div><div class="lbl">مشتری ثبت‌شده</div></div>
+    <div class="stat gold"><div class="num" id="stSales">۰ تومان</div><div class="lbl">مجموع فروش</div></div>
+    <div class="stat green"><div class="num" id="stConv">—</div><div class="lbl">نرخ تبدیل گزارش ← خرید</div></div>
+    <div class="stat red"><div class="num" id="stTasks">۰</div><div class="lbl">کار عقب‌افتاده امروز</div></div>
+    <div class="stat"><div class="num" id="stQa">۰</div><div class="lbl">سوال بی‌جواب</div></div>
+  </section>
+
+  <section class="queue" aria-label="صف کارهای امروز">
+    <h2>📋 امروز چی کار کنم؟</h2>
+    <p class="sub">این صف خودش از روی پرونده‌ها ساخته می‌شه: سوال بی‌جواب، قسط عقب‌افتاده، محصولی که داره تموم می‌شه و پیگیری‌های روزش رسیده. بزرگ‌ترین ضرر یه فروشنده تنها، پیگیری فراموش‌شده‌ست — نه کمبود مشتری.</p>
+    <div id="taskQueue"></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="search">
+      <input type="search" id="search" placeholder="جستجو: اسم، شماره موبایل، اینستاگرام، مشکل…" aria-label="جستجوی مشتری" />
+    </div>
+    <select id="filterStage" aria-label="فیلتر بر اساس مرحله">
+      <option value="">همه مرحله‌ها</option>
+      <option>مشتری تازه</option>
+      <option>گزارش فرستاده شد</option>
+      <option>هنوز نخریده</option>
+      <option>روتین فعال</option>
+      <option>نزدیک اتمام محصول</option>
+      <option>غیرفعال</option>
+    </select>
+    <select id="filterSkin" aria-label="فیلتر بر اساس نوع پوست">
+      <option value="">همه انواع پوست</option>
+      <option>پوست چرب</option>
+      <option>پوست خشک</option>
+      <option>پوست مختلط</option>
+      <option>پوست حساس</option>
+      <option>پوست نرمال</option>
+    </select>
+  </div>
+
+  <div class="layout">
+    <aside class="list-col" id="clientList" aria-label="فهرست مشتری‌ها"></aside>
+    <main class="detail" id="detail"></main>
+  </div>
+
+  <p class="src" style="margin-top:22px">روش کار این پنل بر پایه الگوی فروش آنالیز رایگان برندهایی مثل Skinsei، PROVEN و Curology و بنچمارک‌های RevenueHunt (۲۰۲۶) ساخته شده: روتین کامل به‌جای تک‌محصول، پیگیری زمان‌دار و شارژ مجدد سرِ وقت. یادآوری: این آنالیز، آنالیز زیبایی با دستگاه LIZZE است، نه تشخیص پزشکی؛ برای مشکل پایدار، دردناک یا بدترشونده، مشتری رو به پزشک پوست ارجاع بده.</p>
+</div>
+
+<!-- مودال مشتری جدید -->
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <form class="modal" id="newForm">
+    <h2 id="modalTitle">پرونده مشتری جدید</h2>
+    <p class="hint">فرم پیش‌آنالیز رو کوتاه نگه دار (اسم و موبایل کافیه)؛ سابقه کامل رو موقع آنالیز یا بعدش پر کن. فقط اسم لازمه.</p>
+    <div class="form-grid">
+      <div class="form-sec">مشخصات مشتری</div>
+      <div class="field"><label for="fName">نام و نام خانوادگی *</label><input id="fName" required placeholder="مثلاً مریم احمدی" /></div>
+      <div class="field"><label for="fPhone">شماره موبایل (کلید پرونده)</label><input id="fPhone" inputmode="tel" placeholder="۰۹۱۲…" /></div>
+      <div class="field"><label for="fInsta">آیدی اینستاگرام</label><input id="fInsta" dir="ltr" style="text-align:left" placeholder="@username" /></div>
+      <div class="field"><label for="fCity">شهر</label><input id="fCity" placeholder="مثلاً اصفهان" /></div>
+      <div class="field"><label for="fAge">سن</label><input id="fAge" inputmode="numeric" placeholder="مثلاً ۳۲" /></div>
+      <div class="field"><label for="fStage">مرحله مشتری</label>
+        <select id="fStage">
+          <option>مشتری تازه</option><option>گزارش فرستاده شد</option><option>هنوز نخریده</option><option>روتین فعال</option><option>نزدیک اتمام محصول</option><option>غیرفعال</option>
+        </select>
+      </div>
+      <div class="field full"><label for="fSource">از کجا اومده؟</label><input id="fSource" placeholder="اینستاگرام، سایت، معرفی دوست…" /></div>
+
+      <div class="form-sec">فرم آنالیز — جواب‌های مشتری</div>
+      <div class="field"><label for="fSkin">نوع پوست</label>
+        <select id="fSkin">
+          <option value="">انتخاب نشده</option>
+          <option>پوست چرب</option><option>پوست خشک</option><option>پوست مختلط</option><option>پوست حساس</option><option>پوست نرمال</option>
+        </select>
+      </div>
+      <div class="field"><label for="fHair">نوع مو و پوست سر</label>
+        <select id="fHair">
+          <option value="">انتخاب نشده</option>
+          <option>موی چرب</option><option>موی خشک و آسیب‌دیده</option><option>موی رنگ‌شده</option><option>شوره‌دار</option><option>ریزش مو</option><option>موی نرمال</option>
+        </select>
+      </div>
+      <div class="field full"><label>نگرانی‌های اصلیش (حداکثر ۳ تا رو پررنگ کن)</label>
+        <div class="check-row" id="fConcerns">
+          <label><input type="checkbox" value="جوش و آکنه" /> جوش و آکنه</label>
+          <label><input type="checkbox" value="لک و تیرگی" /> لک و تیرگی</label>
+          <label><input type="checkbox" value="چروک و افتادگی" /> چروک و افتادگی</label>
+          <label><input type="checkbox" value="خشکی و کم‌آبی" /> خشکی و کم‌آبی</label>
+          <label><input type="checkbox" value="منافذ باز" /> منافذ باز</label>
+          <label><input type="checkbox" value="قرمزی و حساسیت" /> قرمزی و حساسیت</label>
+          <label><input type="checkbox" value="ریزش مو" /> ریزش مو</label>
+          <label><input type="checkbox" value="شوره" /> شوره</label>
+          <label><input type="checkbox" value="موخوره و وزی" /> موخوره و وزی</label>
+        </div>
+      </div>
+      <div class="field full"><label for="fProblem">مشکل اصلی به زبان خودش</label><textarea id="fProblem" placeholder="مثلاً: پوستم خیلی خشکه و بعد از شستن می‌کشه، لک‌های صورتم هم بیشتر شده…"></textarea></div>
+      <div class="field"><label for="fAllergy">حساسیت / آلرژی / داروی خاص</label><input id="fAllergy" placeholder="اگه نداره خالی بذار" /></div>
+      <div class="field"><label for="fCurrent">محصولاتی که الان استفاده می‌کنه</label><input id="fCurrent" placeholder="مثلاً شوینده و کرم معمولی بازار" /></div>
+      <div class="field full"><label for="fFormExtra">سبک زندگی (خواب، آب خوردن، آفتاب، شست‌وشوی مو، استرس…)</label><textarea id="fFormExtra" placeholder="همین جواب‌هاست که علت مشکل رو تو گزارش مشخص می‌کنه…"></textarea></div>
+
+      <div class="form-sec">تحلیل تو و روتین</div>
+      <div class="field full"><label for="fAnalysis">تحلیل مشکل و علتش</label><textarea id="fAnalysis" placeholder="تحلیل خودت: علت مشکل چیه و هر مرحله روتین دقیقاً برای کدوم امتیاز پایینه…"></textarea></div>
+      <div class="field"><label for="fRoutineAm">روتین صبح (هر خط یه مرحله)</label><textarea id="fRoutineAm" placeholder="شوینده ملایم&#10;تونر&#10;ضدآفتاب"></textarea></div>
+      <div class="field"><label for="fRoutinePm">روتین شب (هر خط یه مرحله)</label><textarea id="fRoutinePm" placeholder="پاک‌کننده&#10;سرم&#10;کرم ترمیم‌کننده"></textarea></div>
+      <div class="field full"><label for="fNotes">یادداشت خصوصی تو</label><textarea id="fNotes" placeholder="تاریخ پیگیری بعدی، نکته شخصی، قول‌هایی که دادی…"></textarea></div>
+    </div>
+    <div class="foot">
+      <button type="submit" class="btn btn-rose">ساختن پرونده ✔️</button>
+      <button type="button" class="btn btn-ghost" id="btnCancel">بی‌خیال</button>
+    </div>
+    <p class="hint" style="margin-top:14px">همه پرونده‌ها خودکار روی همین گوشی و همین مرورگر ذخیره می‌شن و با بستن و دوباره باز کردن صفحه سر جاشون می‌مونن 🔒 دکمه «دانلود پرونده» داخل هر پرونده فقط برای پشتیبان‌گیریه؛ هر چند وقت یه بار ازش استفاده کن تا یه نسخه اضافه هم پیشت باشه.</p>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+  "use strict";
+  var clients = [];
+  var selectedId = null;
+  var activeTab = "report";
+  var seq = 0;
+  var DAY = 86400000;
+
+  /* ---------- ذخیره‌سازی پایدار روی همین دستگاه ---------- */
+  var STORE_KEY = "ldora-panel-sara-v1";
+  var saveWarned = false;
+  function saveState(){
+    try{
+      localStorage.setItem(STORE_KEY, JSON.stringify({ clients: clients, seq: seq, selectedId: selectedId }));
+    }catch(e){
+      if(!saveWarned){
+        saveWarned = true;
+        toast("⚠️ فضای ذخیره این مرورگر پر شده و ذخیره خودکار انجام نشد؛ از دکمه «دانلود پرونده» برای پشتیبان استفاده کن");
+      }
+    }
+  }
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return;
+      var data = JSON.parse(raw);
+      if(data && Object.prototype.toString.call(data.clients) === "[object Array]"){
+        clients = data.clients;
+        seq = Number(data.seq) || clients.reduce(function(m, c){ return Math.max(m, Number(c.id) || 0); }, 0);
+        selectedId = (data.selectedId != null) ? data.selectedId : (clients.length ? clients[0].id : null);
+        if(selectedId !== null && !getClient(selectedId)) selectedId = clients.length ? clients[0].id : null;
+      }
+    }catch(e){ /* اگه داده ذخیره‌شده خراب بود، پنل خالی و سالم بالا میاد */ }
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var listEl = $("clientList"), detailEl = $("detail"), queueEl = $("taskQueue");
+
+  var SKIN_SCORES = [
+    ["hydration","رطوبت و آب‌رسانی","رطوبت یعنی پوستت چقدر آب نگه می‌داره؛ کم بودنش یعنی کشیدگی و کدر شدن."],
+    ["sebum","تعادل چربی (سبوم)","چربی بیش‌ازحد یعنی برق افتادن و منافذ گرفته؛ کم بودنش یعنی خشکی."],
+    ["spots","لک‌های سطحی","لک‌هایی که الان روی سطح پوست دیده می‌شن."],
+    ["uvspots","آسیب آفتاب (لک پنهان)","آسیب آفتاب زیر سطح پوسته و هنوز کامل دیده نمی‌شه؛ ضدآفتاب جلوی بدتر شدنش رو می‌گیره."],
+    ["pores","منافذ","منافذ بازتر معمولاً از چربی و تمیز نشدن عمیق میان."],
+    ["texture","بافت و صافی پوست","یعنی پوست زیر دست و تو نور چقدر صاف و یکدسته."],
+    ["wrinkle","خطوط ریز","خطوط ظاهری پوست؛ هدف روتین کمتر دیده شدنشونه، نه حذف کامل."],
+    ["redness","قرمزی و حساسیت","نشونه تحریک یا سد دفاعی ضعیف پوسته؛ با محصول تند بدتر می‌شه."],
+    ["elasticity","کشسانی و سفتی","یعنی پوست چقدر خوب سر جاش برمی‌گرده و شل نشده."],
+    ["acne","جوش و گرفتگی","گرفتگی منافذ و جوش‌های فعال یا زیرپوستی."]
+  ];
+  var HAIR_SCORES = [
+    ["scalp","سلامت پوست سر","وضعیت کلی پوست سر: شوره، قرمزی و گرفتگی فولیکول."],
+    ["density","تراکم مو","تعداد مو در هر ناحیه؛ مبنای مقایسه در آنالیز مجدد روز ۹۰."],
+    ["dryhair","خشکی و آسیب ساقه","خشکی، موخوره و شکنندگی ساقه مو."],
+    ["shine","درخشش مو","مو چقدر نور رو برمی‌گردونه؛ موی سالم‌تر براق‌تره."]
+  ];
+  var STAGES = ["مشتری تازه","گزارش فرستاده شد","هنوز نخریده","روتین فعال","نزدیک اتمام محصول","غیرفعال"];
+
+  function faNum(n){ return Number(n||0).toLocaleString("fa-IR"); }
+  function faMoney(n){ return faNum(n) + " تومان"; }
+  function todayFa(){ try{ return new Date().toLocaleDateString("fa-IR"); }catch(e){ return ""; } }
+  function faDate(ts){ try{ return new Date(ts).toLocaleDateString("fa-IR"); }catch(e){ return ""; } }
+  function daysSince(ts){ if(!ts) return null; return Math.floor((Date.now() - ts) / DAY); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function toast(msg){ var t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 2800); }
+  function initials(name){ var p = String(name||"؟").trim().split(/\s+/); return p[0] ? p[0].charAt(0) : "؟"; }
+  function clientTotal(c){ return c.purchases.reduce(function(s,p){ return s + (Number(p.price)||0) * (Number(p.qty)||1); }, 0); }
+  function instRemaining(c){ if(!c.installment) return 0; var paid = Math.min(c.installment.paidCount, c.installment.count); return Math.max(0, c.installment.total - paid * c.installment.each); }
+  function openQuestions(c){ return c.questions.filter(function(q){ return !q.answer; }).length; }
+  function getClient(id){ for(var i=0;i<clients.length;i++) if(clients[i].id===id) return clients[i]; return null; }
+  function band(v){ if(v >= 80) return ["good","خوب ✔️"]; if(v >= 65) return ["mid","جای بهتر شدن داره"]; return ["low","نقطه تمرکز ⚠️"]; }
+  function overall(c){
+    var vals = SKIN_SCORES.concat(HAIR_SCORES).map(function(s){ return Number(c.scores[s[0]]); }).filter(function(v){ return v > 0; });
+    if(!vals.length) return null;
+    return Math.round(vals.reduce(function(a,b){ return a+b; }, 0) / vals.length);
+  }
+  function finishInfo(p){
+    if(!p.sizeMl || !p.doseMl) return null;
+    var days = Math.floor(p.sizeMl / p.doseMl);
+    var finishTs = p.ts + days * DAY;
+    var left = Math.ceil((finishTs - Date.now()) / DAY);
+    return { days: days, finishTs: finishTs, left: left };
+  }
+
+  /* ---------- صف کارها (موتور درآمد) ---------- */
+  function buildTasks(){
+    var tasks = [];
+    clients.forEach(function(c){
+      var oq = openQuestions(c);
+      if(oq > 0) tasks.push({ cid: c.id, tab: "qa", pri: 1, title: "جواب سوال " + c.name, why: faNum(oq) + " سوال بی‌جواب داره؛ سوال بی‌جواب بین گزارش و خرید یعنی فروش از دست‌رفته. امروز جواب بده." });
+      if(c.installment && instRemaining(c) > 0 && c.installment.dueTs && Date.now() > c.installment.dueTs){
+        tasks.push({ cid: c.id, tab: "shop", pri: 1, title: "قسط عقب‌افتاده " + c.name, why: "سررسید قسطش گذشته و " + faMoney(instRemaining(c)) + " مانده. اول یه یادآوری مهربونانه بفرست؛ تا تسویه، پک تازه نفرست." });
+      }
+      c.purchases.forEach(function(p){
+        var fi = finishInfo(p);
+        if(fi && fi.left <= 7 && fi.left >= -7 && !p.refillDone){
+          tasks.push({ cid: c.id, tab: "follow", pri: fi.left < 0 ? 1 : 2, title: "شارژ مجدد برای " + c.name, why: "«" + p.name + "» حدود " + (fi.left >= 0 ? faNum(fi.left) + " روز دیگه" : faNum(-fi.left) + " روز پیش") + " تموم می‌شه (" + faDate(fi.finishTs) + "). قبل از خالی شدن پیام بده؛ بعد از تموم شدن، از هرجا دم دستش باشه می‌خره." });
+        }
+      });
+      var rd = daysSince(c.reportTs);
+      if(c.stage === "گزارش فرستاده شد" && rd !== null){
+        if(rd === 0) tasks.push({ cid: c.id, tab: "follow", pri: 2, title: "پیام روز صفر برای " + c.name, why: "گزارشش امروز فرستاده شده؛ ظرف یک ساعت یه ویس کوتاه بفرست که اولویت اولش رو توضیح بده." });
+        if(rd === 1) tasks.push({ cid: c.id, tab: "follow", pri: 2, title: "پیگیری روز ۱ — " + c.name, why: "دعوت به سوال پرسیدن + یادآوری نقطه‌های قوت پوستش. بدون تخفیف، فقط کمک." });
+        if(rd === 3) tasks.push({ cid: c.id, tab: "follow", pri: 2, title: "پیگیری روز ۳ — " + c.name, why: "جواب اعتراض احتمالی: قیمت → قسط‌بندی؛ شک → خط زمانی صادقانه و نقطه‌های قوت." });
+        if(rd >= 5 && rd <= 7) tasks.push({ cid: c.id, tab: "follow", pri: 2, title: "آخرین یادآوری قیمت پک — " + c.name, why: "قیمت پکش تا روز هفتم از تاریخ گزارش نگه داشته شده؛ این آخرین پیام فروشه، بعدش فقط محتوای آموزشی." });
+        if(rd === 45 || rd === 75) tasks.push({ cid: c.id, tab: "follow", pri: 3, title: "پیام آموزشی روز " + faNum(rd) + " — " + c.name, why: "فقط آموزش (ضدآفتاب فصلی، اشتباه شست‌وشوی مو…) + لینک گزارشش. حدود ۱ از ۵ سفارش‌های آنالیز دیر و از همین پیام‌ها میاد." });
+      }
+      if(c.stage === "روتین فعال"){
+        var pd = daysSince(c.lastPurchaseTs);
+        if(pd === 2 || pd === 3) tasks.push({ cid: c.id, tab: "follow", pri: 2, title: "چک روز ۲–۳ شروع روتین — " + c.name, why: "بپرس سوزش یا خشکی داره یا نه و مقدار مصرف رو چک کن؛ همین پیام جلوی رها کردن روتین رو می‌گیره." });
+        if(pd === 7) tasks.push({ cid: c.id, tab: "follow", pri: 3, title: "چک روز ۷ — " + c.name, why: "اشتباه‌های مصرف رو اصلاح کن و جوابش رو تو پرونده ثبت کن." });
+        if(pd === 14) tasks.push({ cid: c.id, tab: "follow", pri: 3, title: "چک روز ۱۴ — " + c.name, why: "فقط حس و رطوبت پوست، نه نتیجه نهایی؛ انتظار روز ۲۸ رو از الان بساز تا ناامید نشه." });
+        if(pd === 28) tasks.push({ cid: c.id, tab: "follow", pri: 2, title: "چک عکس روز ۲۸ — " + c.name, why: "عکس تو همون نور قبلی بگیر، تغییر امتیازها رو نشونش بده؛ اگه بهتر شده بود، همین لحظه وقتشه معرفی به دوستش رو بخوای." });
+        if(pd === 90) tasks.push({ cid: c.id, tab: "follow", pri: 2, title: "آنالیز مجدد روز ۹۰ — " + c.name, why: "دعوتش کن برای آنالیز رایگان دوباره با دستگاه؛ مقایسه امتیازهای روز صفر و ۹۰ خودش بهترین تبلیغ روتین بعدیه." });
+      }
+    });
+    tasks.sort(function(a,b){ return a.pri - b.pri; });
+    return tasks;
+  }
+
+  function renderQueue(){
+    var tasks = buildTasks();
+    var overdue = tasks.filter(function(t){ return t.pri === 1; }).length;
+    $("stTasks").textContent = faNum(overdue);
+    if(!clients.length){
+      queueEl.innerHTML = '<div class="task"><span class="t-title">هنوز کاری نیست 🌱</span><span class="t-why">اولین مشتری رو ثبت کن؛ از لحظه‌ای که گزارشش رو بفرستی یا خرید کنه، کارهاش خودش اینجا صف می‌شه.</span></div>';
+      return;
+    }
+    if(!tasks.length){
+      queueEl.innerHTML = '<div class="task"><span class="t-title">امروز کار عقب‌افتاده‌ای نداری 🎉</span><span class="t-why">سوال بی‌جواب، قسط عقب‌افتاده و پیگیری سررسیدشده‌ای نیست.</span></div>';
+      return;
+    }
+    queueEl.innerHTML = tasks.slice(0, 12).map(function(t){
+      var c = getClient(t.cid);
+      return '<div class="task' + (t.pri === 1 ? " overdue" : "") + '">' +
+        '<span class="chip ' + (t.pri === 1 ? "red" : t.pri === 2 ? "gold" : "") + '">' + (t.pri === 1 ? "فوری" : t.pri === 2 ? "امروز" : "این هفته") + '</span>' +
+        '<span class="t-title">' + esc(t.title) + '</span>' +
+        '<button class="btn btn-ghost btn-small go" type="button" data-act="goto" data-id="' + t.cid + '" data-tab="' + t.tab + '">باز کردن پرونده ' + esc(c ? c.name : "") + '</button>' +
+        '<span class="t-why">' + esc(t.why) + '</span></div>';
+    }).join("");
+  }
+
+  /* ---------- آمار و فهرست ---------- */
+  function renderStats(){
+    var sales = clients.reduce(function(s,c){ return s + clientTotal(c); }, 0);
+    var withReport = clients.filter(function(c){ return c.reportTs; }).length;
+    var bought = clients.filter(function(c){ return c.purchases.length > 0; }).length;
+    $("stClients").textContent = faNum(clients.length);
+    $("stSales").textContent = faMoney(sales);
+    $("stConv").textContent = withReport ? faNum(Math.round(bought / withReport * 100)) + "٪" : "—";
+    $("stQa").textContent = faNum(clients.reduce(function(s,c){ return s + openQuestions(c); }, 0));
+  }
+  function matches(c){
+    var q = $("search").value.trim();
+    var st = $("filterStage").value, sk = $("filterSkin").value;
+    if(st && c.stage !== st) return false;
+    if(sk && c.skin !== sk) return false;
+    if(!q) return true;
+    return [c.name,c.phone,c.insta,c.city,c.problem,c.skin,c.hair].join(" ").indexOf(q) !== -1;
+  }
+  function renderList(){
+    var shown = clients.filter(matches);
+    if(!clients.length){
+      listEl.innerHTML = '<div class="empty"><div class="big">🗂️</div><h3>هنوز مشتری‌ای ثبت نشده</h3><p>اولین مشتری رو ثبت کن تا پرونده‌ش با فرم، امتیازهای آنالیز، روتین، پک، خرید و اقساطش همین‌جا ساخته بشه.</p><button class="btn btn-rose" type="button" data-act="new">＋ ثبت اولین مشتری</button></div>';
+    } else if(!shown.length){
+      listEl.innerHTML = '<div class="empty"><div class="big">🔍</div><h3>چیزی پیدا نشد</h3><p>جستجو یا فیلتر رو عوض کن.</p></div>';
+    } else {
+      listEl.innerHTML = shown.map(function(c){
+        var oq = openQuestions(c), ir = instRemaining(c), ov = overall(c);
+        var refill = c.purchases.some(function(p){ var fi = finishInfo(p); return fi && fi.left <= 7 && fi.left >= -7; });
+        return '<button type="button" class="client-card' + (c.id===selectedId ? " active":"") + '" data-act="select" data-id="' + c.id + '">' +
+          '<span class="row1"><span class="avatar">' + esc(initials(c.name)) + '</span>' +
+          '<span><span class="name">' + esc(c.name) + '</span><br>' +
+          '<span class="meta">' + esc(c.city || "شهر ثبت نشده") + (c.phone ? " · " + esc(c.phone) : "") + '</span></span></span>' +
+          '<span class="row2">' +
+            '<span class="chip rose">' + esc(c.stage) + '</span>' +
+            (ov !== null ? '<span class="chip">امتیاز کلی: ' + faNum(ov) + '</span>' : "") +
+            '<span class="chip gold">خرید: ' + faMoney(clientTotal(c)) + '</span>' +
+            (ir > 0 ? '<span class="chip gold">قسط باز دارد</span>' : "") +
+            (refill ? '<span class="chip red">محصولش رو به اتمامه ⏰</span>' : "") +
+            (oq > 0 ? '<span class="chip red">' + faNum(oq) + ' سوال بی‌جواب</span>' : "") +
+          '</span></button>';
+      }).join("");
+    }
+    renderStats(); renderQueue();
+  }
+
+  /* ---------- پرونده ---------- */
+  function spec(k, v){ return v ? '<div class="spec"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>' : ""; }
+  function kv(k, v){ return v ? '<div class="item"><div class="k">' + k + '</div><div class="v">' + esc(v) + '</div></div>' : ""; }
+  function scoreItem(c, s){
+    var v = Number(c.scores[s[0]]) || 0;
+    if(!v) return "";
+    var b = band(v);
+    return '<div class="score-item"><div class="top"><span class="nm">' + s[1] + '</span><span class="vl">' + faNum(v) + ' از ۱۰۰</span></div>' +
+      '<div class="bar"><i class="' + b[0] + '" style="width:' + v + '%"></i></div>' +
+      '<span class="band ' + b[0] + '">' + b[1] + '</span><div class="say">' + s[2] + '</div></div>';
+  }
+  function packCalc(c){
+    var items = c.purchases;
+    return null;
+  }
+  function renderDetail(){
+    var c = getClient(selectedId);
+    if(!c){
+      detailEl.innerHTML = '<div class="detail-empty"><div class="big">👈</div><h3>یه مشتری رو انتخاب کن</h3><p>از فهرست یه پرونده رو باز کن: اول گزارش و امتیازها، بعد روتین و پک، بعد پیگیری‌ها.</p></div>';
+      return;
+    }
+    var oq = openQuestions(c), ov = overall(c);
+    var tabs = [
+      ["report","📊 گزارش و امتیازها"],
+      ["form","فرم آنالیز"],
+      ["analysis","روتین و پک‌ها"],
+      ["media","عکس و فیلم آنالیز"],
+      ["shop","خریدها و اقساط"],
+      ["follow","پیگیری‌ها"],
+      ["qa","سوال‌ها" + (oq ? ' <span class="badge">' + faNum(oq) + "</span>" : "")]
+    ];
+    var html = '<div class="detail-head"><div class="row1">' +
+      '<span class="avatar">' + esc(initials(c.name)) + '</span>' +
+      '<div><h2>' + esc(c.name) + '</h2><div class="sub">پرونده از ' + esc(c.createdAt) + (c.source ? " · آمده از: " + esc(c.source) : "") + (c.referralCode ? " · کد معرفی: " + esc(c.referralCode) : "") + '</div></div>' +
+      '<div class="actions">' +
+        '<button class="btn btn-ghost btn-small" type="button" data-act="download">⬇️ دانلود پرونده</button>' +
+        '<button class="btn btn-ghost btn-small" type="button" data-act="delete">حذف پرونده</button>' +
+      '</div></div>' +
+      '<div class="specs">' +
+        spec("شماره موبایل", c.phone ? esc(c.phone) : "") +
+        spec("اینستاگرام", c.insta ? '<a href="https://instagram.com/' + esc(c.insta.replace("@","")) + '" target="_blank" rel="noopener" dir="ltr">' + esc(c.insta) + "</a>" : "") +
+        spec("شهر", esc(c.city)) +
+        spec("سن", c.age ? faNum(c.age) + " سال" : "") +
+        spec("مرحله", esc(c.stage)) +
+        spec("گزارش", c.reportTs ? "فرستاده شده · " + faDate(c.reportTs) : "هنوز نفرستادی") +
+        spec("مجموع خرید", faMoney(clientTotal(c))) +
+        spec("اعتبار معرفی", c.referralCredit ? faMoney(c.referralCredit) : "") +
+      '</div>' +
+      '<div class="trust-note">🌿 جمله اعتمادسازت برای این مشتری: «آنالیز و گزارشت کاملاً رایگانه و مال خودته؛ خرید اجباری نیست. هر محصولی رو هم تکی می‌تونی بخری.» — این رو قبل از هر پیشنهاد پک بگو.</div>' +
+      '</div>' +
+      '<nav class="tabs" role="tablist">' + tabs.map(function(t){
+        return '<button type="button" role="tab" class="tab' + (activeTab===t[0] ? " active":"") + '" data-act="tab" data-tab="' + t[0] + '">' + t[1] + "</button>";
+      }).join("") + "</nav>";
+
+    /* --- زبانه گزارش و امتیازها --- */
+    var strengths = SKIN_SCORES.concat(HAIR_SCORES).filter(function(s){ return (Number(c.scores[s[0]]) || 0) >= 80; }).slice(0,3);
+    var weakest = SKIN_SCORES.concat(HAIR_SCORES).filter(function(s){ var v = Number(c.scores[s[0]]) || 0; return v > 0 && v < 80; }).sort(function(a,b){ return (Number(c.scores[a[0]]) || 0) - (Number(c.scores[b[0]]) || 0); }).slice(0,3);
+    html += '<section class="pane' + (activeTab==="report" ? " active":"") + '">';
+    if(ov !== null){
+      html += '<div class="score-hero"><div><div class="big-score">' + faNum(ov) + '</div><div class="lbl">امتیاز کلی از ۱۰۰</div></div>' +
+        '<div><strong>' + esc(c.skin || "نوع پوست ثبت نشده") + '</strong>' + (c.skinAge ? '<br>سن ظاهری پوست: ' + faNum(c.skinAge) + ' سال' : "") +
+        '<br><span style="font-size:.9rem">گزارش خوب اول نقطه‌های قوت رو نشون می‌ده، بعد نقطه‌های تمرکز رو — گزارشی که همه‌چیش بده، باور نمی‌شه.</span></div></div>';
+      if(strengths.length) html += "<h3>✨ نقطه‌های قوت پوست و موش</h3><div>" + strengths.map(function(s){ return '<span class="chip green" style="margin:0 0 6px 6px;font-size:.88rem">' + s[1] + ": " + faNum(c.scores[s[0]]) + "</span>"; }).join("") + "</div>";
+      html += "<h3>امتیازهای پوست</h3><div class='score-grid'>" + SKIN_SCORES.map(function(s){ return scoreItem(c, s); }).join("") + "</div>";
+      var hairHtml = HAIR_SCORES.map(function(s){ return scoreItem(c, s); }).join("");
+      if(hairHtml) html += "<h3>امتیازهای مو و پوست سر</h3><div class='score-grid'>" + hairHtml + "</div>";
+      if(weakest.length) html += "<h3>🎯 سه اولویت اول (به ترتیب)</h3>" + weakest.map(function(s, i){
+        return '<div class="long-text" style="margin-bottom:8px"><strong>اولویت ' + faNum(i+1) + ": " + s[1] + " (" + faNum(c.scores[s[0]]) + ")</strong><br>" + s[2] + (c.priorities && c.priorities[i] ? "<br>علت و قدم روتین: " + esc(c.priorities[i]) : "") + "</div>";
+      }).join("");
+      html += "<h3>⏳ خط زمانی صادقانه نتیجه</h3><div class='timeline'>" +
+        '<div class="step"><span class="d">روز ۱ تا ۱۴</span><p>حس و رطوبت پوست بهتر می‌شه؛ با مواد فعال ممکنه یه دوره عادت‌کردن و جوش‌های گذرا باشه — از قبل بگو.</p></div>' +
+        '<div class="step"><span class="d">روز ۲۸</span><p>اولین نقطه مقایسه واقعی (یه چرخه نوسازی پوست). عکس هم‌نور و چک امتیازها.</p></div>' +
+        '<div class="step"><span class="d">هفته ۶ تا ۱۲</span><p>بازه معتبر دیدن تغییر خطوط و رطوبت عمیق؛ نه ۳ روزه و نه با قول قطعی.</p></div>' +
+        '<div class="step"><span class="d">روز ۹۰</span><p>بازبینی کامل با آنالیز مجدد رایگان و مقایسه با روز صفر.</p></div></div>' +
+        '<p class="note" style="margin-top:12px">این آنالیز، آنالیز زیبایی با دستگاه LIZZE است، نه تشخیص پزشکی. نتیجه‌ها از فردی به فرد دیگه فرق می‌کنه؛ هیچ‌وقت قول «درمان»، «حذف کامل» یا «تضمینی» نده — فقط «کمتر دیده شدن» و «ظاهر بهتر».</p>';
+    } else {
+      html += '<p class="note">هنوز امتیازی از دستگاه برای این مشتری ثبت نکردی. خروجی دستگاه رو عددبه‌عدد اینجا وارد کن؛ فقط امتیازهایی رو بزن که دستگاه واقعاً می‌ده.</p>';
+    }
+    html += '<form class="mini-form" data-form="scores"><div class="full"><strong>ثبت / ویرایش امتیازهای دستگاه (۰ تا ۱۰۰ — خالی یعنی دستگاه این رو نمی‌ده)</strong></div>' +
+      '<div class="score-form-grid full">' +
+      SKIN_SCORES.concat(HAIR_SCORES).map(function(s){
+        return '<div class="field"><label>' + s[1] + '</label><input name="sc_' + s[0] + '" type="number" min="0" max="100" value="' + (c.scores[s[0]] || "") + '" placeholder="—" /></div>';
+      }).join("") + "</div>" +
+      '<div class="field"><label>سن ظاهری پوست</label><input name="skinAge" type="number" min="0" value="' + (c.skinAge || "") + '" placeholder="مثلاً ۳۸" /></div>' +
+      '<div class="field full"><label>علت و قدم روتین برای اولویت ۱</label><input name="pr0" value="' + esc((c.priorities || [])[0] || "") + '" placeholder="مثلاً: کم‌آبی از آب کم خوردن و شست‌وشوی زیاد؛ قدم: سرم آبرسان شب‌ها" /></div>' +
+      '<div class="field full"><label>علت و قدم روتین برای اولویت ۲</label><input name="pr1" value="' + esc((c.priorities || [])[1] || "") + '" /></div>' +
+      '<div class="field full"><label>علت و قدم روتین برای اولویت ۳</label><input name="pr2" value="' + esc((c.priorities || [])[2] || "") + '" /></div>' +
+      '<div class="full"><button class="btn btn-rose btn-small" type="submit">ذخیره امتیازها</button></div></form>';
+
+    html += '<form class="mini-form" data-form="reportmark">' +
+      '<div class="field"><label>مرحله مشتری</label><select name="stage">' + STAGES.map(function(s){ return '<option' + (c.stage === s ? " selected" : "") + ">" + s + "</option>"; }).join("") + '</select></div>' +
+      '<div class="full" style="display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button class="btn btn-rose btn-small" type="submit">ذخیره مرحله</button>' +
+        (!c.reportTs ? '<button class="btn btn-ghost btn-small" type="button" data-act="send-report">✔️ گزارش رو فرستادم</button>' : '<span class="chip green" style="padding:6px 14px">گزارش در ' + faDate(c.reportTs) + ' فرستاده شده؛ قیمت پک تا ' + faDate(c.reportTs + 7 * DAY) + ' نگه داشته می‌شه</span>') +
+      '</div></form></section>';
+
+    /* --- زبانه فرم --- */
+    html += '<section class="pane' + (activeTab==="form" ? " active":"") + '">' +
+      "<h3>جواب‌های فرم آنالیز</h3>" +
+      '<div class="kv">' + kv("نوع پوست", c.skin) + kv("نوع مو و پوست سر", c.hair) + kv("حساسیت / آلرژی / دارو", c.allergy) + kv("محصولات فعلی", c.current) + "</div>" +
+      (c.concerns.length ? "<h3>نگرانی‌های اصلی</h3><div>" + c.concerns.map(function(x){ return '<span class="chip rose" style="margin:0 0 6px 6px">' + esc(x) + "</span>"; }).join("") + "</div>" : "") +
+      (c.formExtra ? "<h3>سبک زندگی (منبع علت‌یابی گزارش)</h3><div class='long-text'>" + esc(c.formExtra) + "</div>" : "") +
+      (!c.skin && !c.hair && !c.formExtra && !c.concerns.length ? '<p class="note">برای این مشتری هنوز جواب فرمی ثبت نشده.</p>' : "") +
+      "</section>";
+
+    /* --- زبانه روتین و پک‌ها --- */
+    var am = (c.routineAm||"").split("\n").filter(function(x){ return x.trim(); });
+    var pm = (c.routinePm||"").split("\n").filter(function(x){ return x.trim(); });
+    html += '<section class="pane' + (activeTab==="analysis" ? " active":"") + '">' +
+      "<h3>مشکل مشتری، به زبان خودش</h3>" +
+      (c.problem ? '<div class="long-text">' + esc(c.problem) + "</div>" : '<p class="note">هنوز ثبت نشده.</p>') +
+      "<h3>تحلیل تو: علت مشکل و راه‌حلش</h3>" +
+      (c.analysis ? '<div class="long-text rose-bg">' + esc(c.analysis) + "</div>" : '<p class="note">هنوز تحلیلی ننوشتی. قانون طلایی: هر محصول باید به یه امتیاز وصل باشه — «این محصول، چون امتیاز … تو پایینه».</p>') +
+      "<h3>روتین پیشنهادی (۳ تا ۴ قدم کافیه؛ روتین شلوغ هم پوست رو تحریک می‌کنه هم شبیه فروش فشاری دیده می‌شه)</h3>" +
+      '<div class="routine">' +
+        '<div class="slot"><h4>☀️ صبح</h4>' + (am.length ? "<ol>" + am.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" : '<span class="none">ثبت نشده</span>') + '<p class="note" style="margin:6px 0 0">قدم آخر صبح همیشه ضدآفتاب SPF30+ به اندازه دو بند انگشت.</p></div>' +
+        '<div class="slot"><h4>🌙 شب</h4>' + (pm.length ? "<ol>" + pm.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" : '<span class="none">ثبت نشده</span>') + '<p class="note" style="margin:6px 0 0">اگه دو ماده فعال داری، شروعشون رو ۱ تا ۲ هفته از هم فاصله بده.</p></div>' +
+      "</div>" +
+      "<h3>✅ بایدها و نبایدها</h3><div class='routine'>" +
+        '<div class="slot"><h4>بایدها</h4><ol><li>ضدآفتاب هر روز، حتی ابری؛ بیرون هر ۲ ساعت تمدید</li><li>محصول تازه اول تست روی یه نقطه کوچیک</li><li>مرطوب‌کننده روی پوست نم‌دار</li><li>آب ولرم و نوک انگشت، بدون لیف و اسکراب خشن</li><li>عکس پیشرفت ماهی یه بار، تو همون نور</li></ol></div>' +
+        '<div class="slot"><h4>نبایدها</h4><ol><li>دو ماده فعال ناسازگار تو یه شب قاطی نشه</li><li>۲۸ روز اول محصول خارج از روتین اضافه نشه</li><li>جوش رو فشار نده و نکن</li><li>برای عکس پیشرفت فیلتر نذار</li><li>روز ابری ضدآفتاب حذف نشه</li></ol></div>' +
+      "</div>" +
+      "<h3>🎁 سه سطح پک — این‌طوری بفروش، نه تک‌محصول</h3>" +
+      '<p class="note">پژوهش RevenueHunt روی ۱٬۰۸۲ فرم آنالیز: پیشنهاد روتین کامل به‌جای تک‌محصول، درآمد هر مشتری رو تقریباً دو برابر کرده و دکمه «همه رو با هم بخر» نرخ خرید رو به ۸٫۸٪ رسونده. تخفیف پک رو کم نگه دار (۷ تا ۱۲٪) و فقط روی پک کامل؛ تک‌محصول رو هرگز تخفیف نده.</p>' +
+      '<div class="packs">' +
+        '<div class="pack"><h4>سطح ۱ — شروع 🌿</h4><p class="who">فقط یه محصول اصلی برای اولویت شماره ۱. برای مشتری مردد یا بودجه کم.</p><ul><li>قیمت کامل، بدون تخفیف</li><li>هدف: اولین خرید و اعتماد</li></ul><div class="inst">از زبانه «خریدها» محصول اصلی رو ثبت کن.</div></div>' +
+        '<div class="pack hero"><h4>سطح ۲ — روتین کامل ⭐ (پیشنهاد اصلی)</h4><p class="who">۲ تا ۳ محصول روتین صبح و شبش. این سطح رو پیش‌فرض و پررنگ نشون بده.</p><ul><li>۷ تا ۱۲٪ صرفه‌جویی نسبت به جمع تکی — مبلغ صرفه‌جویی رو به تومان بنویس</li><li>قسطی: ۴۰٪ الان، ۳۰٪ روز ۳۰، ۳۰٪ روز ۶۰</li><li>قیمت تا ۷ روز از تاریخ گزارش نگه داشته می‌شه (واقعی، نه الکی)</li></ul><div class="inst">جمع قیمت‌ها و قسط‌بندی رو از زبانه «خریدها و اقساط» ثبت کن.</div></div>' +
+        '<div class="pack"><h4>سطح ۳ — کامل + هدفمند 🎯</h4><p class="who">روتین کامل + یه افزودنی هدفمند (مو، یا دور چشم، یا ضدلک).</p><ul><li>برای مشتری‌ای که هم پوست هم مو براش مهمه</li><li>همون قسط‌بندی ۴۰/۳۰/۳۰</li></ul><div class="inst">افزودنی رو فقط وقتی پیشنهاد بده که امتیازش واقعاً پایینه.</div></div>' +
+      "</div>" +
+      (c.notes ? "<h3>یادداشت خصوصی تو</h3><div class='long-text'>" + esc(c.notes) + "</div>" : "") +
+      '<form class="mini-form" data-form="analysis">' +
+        '<div class="field full"><label>ویرایش تحلیل</label><textarea name="analysis" placeholder="تحلیل مشکل و علتش…">' + esc(c.analysis) + "</textarea></div>" +
+        '<div class="field"><label>روتین صبح (هر خط یه مرحله + دلیلش)</label><textarea name="routineAm">' + esc(c.routineAm) + "</textarea></div>" +
+        '<div class="field"><label>روتین شب (هر خط یه مرحله + دلیلش)</label><textarea name="routinePm">' + esc(c.routinePm) + "</textarea></div>" +
+        '<div class="field full"><label>یادداشت خصوصی</label><textarea name="notes" placeholder="تاریخ پیگیری، نکته‌ها، قول‌ها…">' + esc(c.notes) + "</textarea></div>" +
+        '<div class="full"><button class="btn btn-rose btn-small" type="submit">ذخیره تحلیل و روتین</button></div>' +
+      "</form></section>";
+
+    /* --- زبانه رسانه --- */
+    html += '<section class="pane' + (activeTab==="media" ? " active":"") + '">' +
+      "<h3>عکس و فیلم‌های آنالیز دستگاه</h3>" +
+      '<p class="note">عکس روز صفر رو با نور و زاویه ثابت نگه دار؛ مقایسه روز ۲۸ و ۹۰ فقط با عکس هم‌شرایط باورکردنیه. عکس مشتری رو بدون اجازه صریحش هیچ‌جا منتشر نکن.</p>' +
+      (c.media.length ?
+        '<div class="media-grid">' + c.media.map(function(m){
+          var inner = m.type.indexOf("video") === 0 ? '<video src="' + m.url + '" controls playsinline></video>' : '<img src="' + m.url + '" alt="عکس آنالیز ' + esc(c.name) + '" />';
+          return "<figure>" + inner + "<figcaption>" + esc(m.label) + " · " + esc(m.date) + "</figcaption></figure>";
+        }).join("") + "</div>"
+        : '<p class="note">هنوز عکس یا فیلمی برای این مشتری اضافه نشده.</p>') +
+      '<div class="upload-box"><label>📷 انتخاب عکس یا فیلم<input type="file" accept="image/*,video/*" multiple data-act="upload" /></label><div style="margin-top:8px">از گالری گوشی یا کامپیوترت انتخاب کن؛ پیش‌نمایشش همین‌جا میاد.</div></div></section>';
+
+    /* --- زبانه خرید و اقساط --- */
+    var total = clientTotal(c);
+    html += '<section class="pane' + (activeTab==="shop" ? " active":"") + '"><h3>خریدهای مشتری</h3>';
+    if(c.purchases.length){
+      html += '<div class="table-wrap"><table><thead><tr><th>محصول</th><th>تعداد</th><th>قیمت هر عدد</th><th>جمع</th><th>تاریخ</th><th>پرداخت</th><th>اتمام تقریبی</th></tr></thead><tbody>' +
+        c.purchases.map(function(p){
+          var fi = finishInfo(p);
+          var fTxt = fi ? faDate(fi.finishTs) + (fi.left <= 7 && fi.left >= -7 ? ' <span class="chip red">⏰ نزدیک اتمام</span>' : "") : "—";
+          return "<tr><td><span class='pname'>" + esc(p.name) + "</span></td><td>" + faNum(p.qty) + "</td><td>" + faMoney(p.price) + "</td><td><strong>" + faMoney(p.price * p.qty) + "</strong></td><td>" + esc(p.date) + "</td><td>" + esc(p.pay) + "</td><td>" + fTxt + "</td></tr>";
+        }).join("") + "</tbody></table></div>";
+    } else {
+      html += '<p class="note">هنوز خریدی برای این مشتری ثبت نشده.</p>';
+    }
+    html += '<div class="total-bar"><div class="t"><div class="k">مجموع کل خریدها</div><div class="v">' + faMoney(total) + '</div></div>' +
+      '<div class="t"><div class="k">تعداد فاکتور</div><div class="v">' + faNum(c.purchases.length) + " خرید</div></div>" +
+      '<div class="t"><div class="k">مانده اقساط</div><div class="v">' + faMoney(instRemaining(c)) + '</div></div></div>';
+
+    html += '<form class="mini-form" data-form="purchase">' +
+      '<div class="field"><label>اسم محصول</label><input name="pname" required placeholder="مثلاً سرم ویتامین C لدورا" /></div>' +
+      '<div class="field"><label>سطح پک</label><select name="ptier"><option>تکی</option><option>شروع</option><option>روتین کامل</option><option>کامل + هدفمند</option></select></div>' +
+      '<div class="field"><label>تعداد</label><input name="pqty" type="number" min="1" value="1" /></div>' +
+      '<div class="field"><label>قیمت هر عدد (تومان)</label><input name="pprice" type="number" min="0" required placeholder="مثلاً 450000" /></div>' +
+      '<div class="field"><label>حجم (میلی‌لیتر)</label><input name="psize" type="number" min="0" placeholder="مثلاً 30" /></div>' +
+      '<div class="field"><label>مصرف روزانه (میلی‌لیتر)</label><input name="pdose" type="number" step="0.1" min="0" placeholder="مثلاً 0.5" /></div>' +
+      '<div class="field"><label>روش پرداخت</label><select name="ppay"><option>کارت‌به‌کارت</option><option>نقدی</option><option>قسطی</option></select></div>' +
+      '<div class="full"><span class="src">حجم و مصرف روزانه رو بنویس تا پنل خودش تاریخ اتمام رو حساب کنه و ۷ روز قبلش تو صف کارها یادت بندازه. مثلاً سرم ۳۰ میل با مصرف روزی ۰٫۵ میل ≈ ۶۰ روز.</span></div>' +
+      '<div class="full"><button class="btn btn-rose btn-small" type="submit">＋ ثبت خرید</button></div></form>';
+
+    html += "<h3>اقساط (کارت‌به‌کارت، بدون سود — فقط تقسیم پرداخت)</h3>";
+    if(c.installment){
+      var ins = c.installment;
+      var pct = ins.count ? Math.round(Math.min(ins.paidCount, ins.count) / ins.count * 100) : 0;
+      var overdueInst = ins.dueTs && Date.now() > ins.dueTs && ins.paidCount < ins.count;
+      html += '<div class="kv">' +
+        '<div class="item"><div class="k">مبلغ کل قسطی</div><div class="v">' + faMoney(ins.total) + '</div></div>' +
+        '<div class="item"><div class="k">تعداد قسط</div><div class="v">' + faNum(ins.count) + ' قسط · هر قسط ' + faMoney(ins.each) + '</div></div>' +
+        '<div class="item"><div class="k">پرداخت‌شده</div><div class="v">' + faNum(Math.min(ins.paidCount, ins.count)) + " از " + faNum(ins.count) + ' قسط</div></div>' +
+        '<div class="item"><div class="k">مانده</div><div class="v">' + faMoney(instRemaining(c)) + '</div></div>' +
+        (ins.due ? '<div class="item"><div class="k">سررسید قسط بعد</div><div class="v">' + esc(ins.due) + (overdueInst ? ' <span class="chip red">عقب افتاده!</span>' : "") + '</div></div>' : "") +
+        (ins.forWhat ? '<div class="item"><div class="k">بابت</div><div class="v">' + esc(ins.forWhat) + '</div></div>' : "") +
+      "</div>" +
+      '<div class="inst-progress"><i style="width:' + pct + '%"></i></div>' +
+      '<div style="font-size:.85rem;color:var(--ink-soft)">' + faNum(pct) + '٪ از اقساط پرداخت شده</div>' +
+      '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' +
+        (ins.paidCount < ins.count ? '<button class="btn btn-rose btn-small" type="button" data-act="pay-inst">✔️ یه قسط پرداخت شد</button>' : '<span class="chip green" style="font-size:.9rem;padding:6px 14px">همه اقساط تسویه شده 🎉</span>') +
+        '<button class="btn btn-ghost btn-small" type="button" data-act="del-inst">حذف طرح اقساط</button>' +
+      "</div>" +
+      '<p class="note" style="margin-top:10px">قانون: هر مشتری هم‌زمان فقط یه طرح قسطی فعال داشته باشه و تا قسط عقب‌افتاده داره، ارسال پک تازه متوقف بشه — بدون سرزنش، فقط با یه یادآوری مهربونانه.</p>';
+    } else {
+      html += '<p class="note">طرح پیشنهادی برای پک کامل: ۴۰٪ قبل از ارسال، ۳۰٪ روز ۳۰، ۳۰٪ روز ۶۰ — هم‌زمان با چرخه شارژ محصول. جدول رو قبل از گرفتن پول، همین‌جا ثبت کن تا هیچ قسطی گم نشه.</p>' +
+      '<form class="mini-form" data-form="installment">' +
+        '<div class="field"><label>بابت چی؟</label><input name="ifor" placeholder="مثلاً پک روتین کامل" /></div>' +
+        '<div class="field"><label>مبلغ کل (تومان)</label><input name="itotal" type="number" min="0" required placeholder="مثلاً 4860000" /></div>' +
+        '<div class="field"><label>چند قسط؟</label><input name="icount" type="number" min="1" value="3" required /></div>' +
+        '<div class="field"><label>سررسید قسط اول (متن)</label><input name="idue" placeholder="مثلاً ۱۵ آذر" /></div>' +
+        '<div class="field"><label>چند روز دیگه سررسید قسط بعده؟</label><input name="iduedays" type="number" min="0" value="30" /></div>' +
+        '<div class="full"><button class="btn btn-rose btn-small" type="submit">ثبت طرح اقساط</button></div></form>';
+    }
+    html += "</section>";
+
+    /* --- زبانه پیگیری‌ها --- */
+    var firstName = c.name.split(/\s+/)[0];
+    var topConcern = weakest.length ? weakest[0][1] : (c.concerns[0] || "پوستت");
+    var expiryTxt = c.reportTs ? faDate(c.reportTs + 7 * DAY) : "…";
+    var fus = [
+      { key: "d0", when: "روز ۰ · ظرف ۱ ساعت", title: "گزارش آماده‌ست", tpl: "سلام " + firstName + " جان 🌿 گزارش آنالیزت آماده‌ست. مهم‌ترین اولویتت «" + topConcern + "» بود؛ یه ویس کوتاه هم برات می‌فرستم که توضیحش بدم. قیمت پکت تا " + expiryTxt + " برات نگه داشته می‌شه. گزارش مال خودته، چه بخری چه نه 💚", show: !!c.reportTs },
+      { key: "d1", when: "روز ۱", title: "دعوت به سوال + نقطه قوت", tpl: "هر سوالی درباره گزارشت داری بپرس، حتی اگه چیزی نخری 🌸 راستی نقطه قوت پوستت رو دیدی؟ اون بخشش واقعاً خوبه و روتین فقط قراره بقیه‌ش رو بهش برسونه.", show: !!c.reportTs },
+      { key: "d3", when: "روز ۳", title: "جواب اعتراض: قیمت یا شک", tpl: "اگه قیمت پک کامل بالاست، می‌تونی با «شروع» فقط محصول اولویت اولت رو بگیری، یا پک کامل رو قسطی برداری: ۴۰٪ الان، ۳۰٪ ماه بعد، ۳۰٪ ماه بعدش — بدون سود. نتیجه هم صادقانه بگم: تغییر واقعی از روز ۲۸ کم‌کم دیده می‌شه، نه سه‌روزه.", show: !!c.reportTs },
+      { key: "d7", when: "روز ۵ تا ۷", title: "آخرین یادآوری قیمت پک (واقعی)", tpl: "فقط خواستم یادت بندازم قیمت پکت تا " + expiryTxt + " نگه داشته شده و بعدش با قیمت روز حساب می‌شه. هر تصمیمی بگیری گزارشت پیشته و آنالیز مجدد روز ۹۰ هم رایگانه 🌿", show: !!c.reportTs },
+      { key: "p23", when: "روز ۲–۳ بعد از تحویل", title: "شروع روتین درست بوده؟", tpl: "روتینت رو شروع کردی؟ سوزش یا خشکی غیرعادی نداری؟ مقدار مصرفت رو هم بگو با هم چک کنیم 🌸", show: c.purchases.length > 0 },
+      { key: "p28", when: "روز ۲۸", title: "چک عکس و مقایسه امتیاز", tpl: "یه ماه از روتینت گذشت 💚 امروز تو همون نور روز اول یه عکس بفرست تا با هم مقایسه کنیم. برای آنالیز مجدد رایگان با دستگاه هم می‌تونیم وقت بذاریم.", show: c.purchases.length > 0 },
+      { key: "p90", when: "روز ۹۰", title: "آنالیز مجدد و روتین مرحله بعد", tpl: "سه ماه شد! وقتشه با دستگاه دوباره آنالیزت کنیم — رایگان — و امتیازهای امروز رو کنار روز اول بذاریم. بعد با هم تصمیم می‌گیریم روتینت همین بمونه یا یه قدمش قوی‌تر بشه 🌿", show: c.purchases.length > 0 }
+    ];
+    html += '<section class="pane' + (activeTab==="follow" ? " active":"") + '">' +
+      "<h3>پیگیری‌های این مشتری</h3>" +
+      '<p class="note">قانون cadence: حداکثر ۳ پیام فروش (روز ۱، ۳ و ۵–۷)؛ بعدش فقط آموزش و مراقبت. هر پیام شخصی و وصل به امتیازهای خودش باشه، نه کپی گروهی. انجام‌شده‌ها رو تیک بزن.</p>' +
+      fus.filter(function(f){ return f.show; }).map(function(f){
+        var done = (c.followDone || []).indexOf(f.key) !== -1;
+        return '<div class="fu' + (done ? " done" : "") + '"><div class="top"><span class="when">' + f.when + '</span><span class="title">' + f.title + '</span>' + (done ? '<span class="chip green">انجام شده ✔️</span>' : "") + '</div>' +
+          '<div class="tpl">' + esc(f.tpl) + '</div>' +
+          '<div class="acts"><button class="btn btn-ghost btn-small" type="button" data-act="copy-tpl" data-tpl="' + esc(f.tpl) + '">📋 کپی متن پیام</button>' +
+          '<button class="btn ' + (done ? "btn-ghost" : "btn-rose") + ' btn-small" type="button" data-act="toggle-fu" data-key="' + f.key + '">' + (done ? "برگردوندن به انجام‌نشده" : "✔️ فرستادم") + '</button></div></div>';
+      }).join("") +
+      (fus.some(function(f){ return f.show; }) ? "" : '<p class="note">هنوز پیگیری‌ای فعال نیست؛ وقتی گزارش رو بفرستی یا مشتری خرید کنه، پیام‌های آماده‌ش اینجا میاد.</p>') +
+      "<h3>اگه نخرید، علتش رو ثبت کن</h3>" +
+      '<p class="note">بعد از ۳۰ تا ثبت، دقیقاً می‌فهمی مشکلت قیمته، اعتماد گزارشه یا زمان‌بندی — حدس زدن اینجا گرون تموم می‌شه.</p>' +
+      (c.noBuyReason ? '<p>آخرین علت ثبت‌شده: <strong>' + esc(c.noBuyReason) + "</strong></p>" : "") +
+      '<form class="mini-form" data-form="nobuy"><div class="field"><label>علت نخریدن</label><select name="reason"><option>قیمت بالا بود</option><option>هنوز قانع نشده</option><option>از جای دیگه خرید</option><option>زمانش مناسب نبود</option><option>جواب نداد</option></select></div>' +
+      '<div class="full"><button class="btn btn-rose btn-small" type="submit">ثبت علت</button></div></form>' +
+      "<h3>🎁 معرفی به دوست (بعد از بهتر شدن امتیازها، نه موقع خرید)</h3>" +
+      '<p class="note">کد معرفی این مشتری: <strong dir="ltr">' + esc(c.referralCode || "—") + '</strong> — دوستش با این کد آنالیز رایگان + یه مینی هدیه با اولین پکش می‌گیره؛ خودش هم اعتبار ثابت برای شارژ بعدی می‌گیره. اعتبار فعلی: ' + faMoney(c.referralCredit || 0) + "</p>" +
+      '<form class="mini-form" data-form="refcredit"><div class="field"><label>اضافه کردن اعتبار معرفی (تومان)</label><input name="amount" type="number" min="0" placeholder="مثلاً 200000" /></div>' +
+      '<div class="full"><button class="btn btn-rose btn-small" type="submit">ثبت اعتبار</button></div></form>' +
+      "</section>";
+
+    /* --- زبانه سوال‌ها --- */
+    html += '<section class="pane' + (activeTab==="qa" ? " active":"") + '"><h3>سوال‌های مشتری و جواب‌هات</h3>' +
+      '<p class="note">هدف: هیچ سوالی بیشتر از یه روز بی‌جواب نمونه. سوال بی‌جواب بین گزارش و خرید یعنی فروش رهاشده.</p>';
+    if(c.questions.length){
+      html += c.questions.map(function(q, i){
+        return '<div class="qa"><div class="q">❓ ' + esc(q.q) + "</div>" +
+          (q.answer
+            ? '<div class="a">💬 ' + esc(q.answer) + "</div>"
+            : '<div class="a pending">هنوز جواب ندادی</div><form data-form="answer" data-idx="' + i + '"><textarea name="atext" required placeholder="جوابت رو اینجا بنویس…"></textarea><div class="foot"><button class="btn btn-rose btn-small" type="submit">ثبت جواب</button></div></form>') +
+          '<div class="foot"><span class="chip ' + (q.answer ? "green" : "red") + '">' + (q.answer ? "جواب داده شده ✔️" : "بی‌جواب ⏳") + '</span><span class="date">' + esc(q.date) + "</span></div></div>";
+      }).join("");
+    } else {
+      html += '<p class="note">هنوز سوالی از این مشتری ثبت نشده.</p>';
+    }
+    html += '<form class="mini-form" data-form="question"><div class="field full"><label>سوال تازه مشتری</label><textarea name="qtext" required placeholder="سوالی که مشتری پرسیده رو عیناً یا خلاصه اینجا بنویس…"></textarea></div><div class="full"><button class="btn btn-rose btn-small" type="submit">＋ ثبت سوال</button></div></form></section>';
+
+    detailEl.innerHTML = html;
+  }
+  function renderAll(){ saveState(); renderList(); renderDetail(); }
+
+  /* ---------- دانلود پرونده ---------- */
+  function downloadProfile(c){
+    var lines = [];
+    lines.push("گزارش و پرونده مشتری لدورا — " + c.name);
+    lines.push("تاریخ ساخت پرونده: " + c.createdAt + " | مرحله: " + c.stage);
+    lines.push("این آنالیز، آنالیز زیبایی با دستگاه LIZZE است و تشخیص پزشکی نیست.");
+    lines.push("");
+    lines.push("مشخصات: موبایل " + (c.phone||"—") + " | اینستاگرام " + (c.insta||"—") + " | شهر " + (c.city||"—") + " | سن " + (c.age||"—") + (c.source ? " | منبع آشنایی: " + c.source : ""));
+    var ov = overall(c);
+    if(ov !== null){
+      lines.push("");
+      lines.push("امتیاز کلی: " + ov + " از ۱۰۰" + (c.skinAge ? " | سن ظاهری پوست: " + c.skinAge : ""));
+      SKIN_SCORES.concat(HAIR_SCORES).forEach(function(s){ if(c.scores[s[0]]) lines.push(" - " + s[1] + ": " + c.scores[s[0]]); });
+      (c.priorities || []).forEach(function(p, i){ if(p) lines.push(" اولویت " + (i+1) + ": " + p); });
+    }
+    lines.push("");
+    lines.push("فرم آنالیز: نوع پوست: " + (c.skin||"—") + " | مو: " + (c.hair||"—"));
+    if(c.concerns.length) lines.push("نگرانی‌ها: " + c.concerns.join("، "));
+    if(c.allergy) lines.push("حساسیت/دارو: " + c.allergy);
+    if(c.current) lines.push("محصولات فعلی: " + c.current);
+    if(c.formExtra) lines.push("سبک زندگی: " + c.formExtra);
+    lines.push("");
+    lines.push("مشکل: " + (c.problem||"—"));
+    lines.push("تحلیل: " + (c.analysis||"—"));
+    lines.push("روتین صبح: " + (c.routineAm||"—").split("\n").join(" ← "));
+    lines.push("روتین شب: " + (c.routinePm||"—").split("\n").join(" ← "));
+    lines.push("");
+    lines.push("خریدها (مجموع: " + clientTotal(c).toLocaleString("en-US") + " تومان):");
+    c.purchases.forEach(function(p){ var fi = finishInfo(p); lines.push(" - " + p.name + " × " + p.qty + " = " + (p.price*p.qty).toLocaleString("en-US") + " تومان | " + p.date + " | " + p.pay + (fi ? " | اتمام تقریبی: " + faDate(fi.finishTs) : "")); });
+    if(c.installment){
+      var ins = c.installment;
+      lines.push("اقساط: کل " + ins.total.toLocaleString("en-US") + " تومان در " + ins.count + " قسط (هر قسط " + ins.each.toLocaleString("en-US") + ") | پرداخت‌شده: " + ins.paidCount + " قسط | مانده: " + instRemaining(c).toLocaleString("en-US") + " تومان" + (ins.due ? " | سررسید بعد: " + ins.due : ""));
+    }
+    if(c.noBuyReason) lines.push("علت نخریدن: " + c.noBuyReason);
+    lines.push("کد معرفی: " + (c.referralCode||"—") + " | اعتبار معرفی: " + (c.referralCredit||0).toLocaleString("en-US") + " تومان");
+    lines.push("");
+    lines.push("سوال‌های مشتری:");
+    c.questions.forEach(function(q){ lines.push(" ؟ " + q.q + (q.answer ? "\n   جواب: " + q.answer : "\n   (بی‌جواب)")); });
+    if(c.notes) { lines.push(""); lines.push("یادداشت: " + c.notes); }
+    var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "پرونده-" + c.name.replace(/\s+/g,"-") + ".txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    toast("پرونده " + c.name + " دانلود شد ⬇️");
+  }
+
+  /* ---------- رویدادها ---------- */
+  document.addEventListener("click", function(e){
+    var el = e.target.closest("[data-act]");
+    if(!el) return;
+    var act = el.getAttribute("data-act");
+    if(act === "new"){ openModal(); }
+    if(act === "select"){ selectedId = Number(el.getAttribute("data-id")); activeTab = "report"; renderAll(); if(window.innerWidth <= 900){ detailEl.scrollIntoView({ behavior: "smooth", block: "start" }); } }
+    if(act === "goto"){ selectedId = Number(el.getAttribute("data-id")); activeTab = el.getAttribute("data-tab") || "report"; renderAll(); detailEl.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if(act === "tab"){ activeTab = el.getAttribute("data-tab"); renderDetail(); }
+    if(act === "download"){ var c = getClient(selectedId); if(c) downloadProfile(c); }
+    if(act === "send-report"){
+      var c0 = getClient(selectedId); if(!c0) return;
+      c0.reportTs = Date.now();
+      if(c0.stage === "مشتری تازه") c0.stage = "گزارش فرستاده شد";
+      renderAll(); toast("گزارش ثبت شد ✔️ پیگیری‌های روز ۰، ۱، ۳ و ۷ تو صف کارها و زبانه پیگیری‌ها فعال شد");
+    }
+    if(act === "toggle-fu"){
+      var c1 = getClient(selectedId); if(!c1) return;
+      var key = el.getAttribute("data-key");
+      var i = c1.followDone.indexOf(key);
+      if(i === -1) c1.followDone.push(key); else c1.followDone.splice(i, 1);
+      renderAll();
+    }
+    if(act === "copy-tpl"){
+      var txt = el.getAttribute("data-tpl") || "";
+      function done(){ toast("متن پیام کپی شد 📋 تو دایرکت پیستش کن"); }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); } else {
+        var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); }catch(err){}
+        ta.remove(); done();
+      }
+    }
+    if(act === "delete"){
+      var c2 = getClient(selectedId); if(!c2) return;
+      if(el.getAttribute("data-confirm") === "1"){
+        clients = clients.filter(function(x){ return x.id !== c2.id; });
+        selectedId = clients.length ? clients[0].id : null;
+        renderAll(); toast("پرونده حذف شد");
+      } else {
+        el.setAttribute("data-confirm","1"); el.textContent = "مطمئنی؟ دوباره بزن برای حذف";
+        setTimeout(function(){ if(el.isConnected){ el.removeAttribute("data-confirm"); el.textContent = "حذف پرونده"; } }, 3500);
+      }
+    }
+    if(act === "pay-inst"){
+      var c3 = getClient(selectedId);
+      if(c3 && c3.installment){
+        c3.installment.paidCount++;
+        if(c3.installment.paidCount < c3.installment.count && c3.installment.dueDays) c3.installment.dueTs = Date.now() + c3.installment.dueDays * DAY;
+        renderAll(); toast("یه قسط ثبت شد ✔️ مانده: " + faMoney(instRemaining(c3)));
+      }
+    }
+    if(act === "del-inst"){ var c4 = getClient(selectedId); if(c4){ c4.installment = null; renderAll(); toast("طرح اقساط حذف شد"); } }
+  });
+
+  document.addEventListener("change", function(e){
+    var el = e.target.closest('[data-act="upload"]');
+    if(!el) return;
+    var c = getClient(selectedId); if(!c) return;
+    var labels = ["روز صفر — قبل از شروع", "خروجی دستگاه آنالیز", "حین بررسی", "روز ۲۸ — مقایسه", "روز ۹۰ — مقایسه"];
+    Array.prototype.forEach.call(el.files, function(f){
+      var reader = new FileReader();
+      reader.onload = function(){
+        c.media.push({ url: String(reader.result), type: f.type || "image", label: labels[Math.min(c.media.length, labels.length-1)], date: todayFa() });
+        saveState(); renderDetail();
+        toast("عکس/فیلم به پرونده اضافه و ذخیره شد 📷");
+      };
+      reader.onerror = function(){ toast("این فایل خونده نشد؛ یه فایل دیگه امتحان کن"); };
+      reader.readAsDataURL(f);
+    });
+  });
+
+  document.addEventListener("submit", function(e){
+    var form = e.target.closest("[data-form]");
+    if(!form) return;
+    e.preventDefault();
+    var c = getClient(selectedId); if(!c) return;
+    var kind = form.getAttribute("data-form");
+    var fd = new FormData(form);
+    if(kind === "scores"){
+      SKIN_SCORES.concat(HAIR_SCORES).forEach(function(s){
+        var v = Number(fd.get("sc_" + s[0]));
+        if(v > 0) c.scores[s[0]] = Math.min(100, v); else delete c.scores[s[0]];
+      });
+      c.skinAge = fd.get("skinAge") ? Number(fd.get("skinAge")) : "";
+      c.priorities = [String(fd.get("pr0")||"").trim(), String(fd.get("pr1")||"").trim(), String(fd.get("pr2")||"").trim()].filter(Boolean);
+      toast("امتیازها ذخیره شد 📊");
+    }
+    if(kind === "reportmark"){ c.stage = fd.get("stage"); toast("مرحله مشتری به‌روز شد ✔️"); }
+    if(kind === "analysis"){
+      c.analysis = fd.get("analysis"); c.routineAm = fd.get("routineAm");
+      c.routinePm = fd.get("routinePm"); c.notes = fd.get("notes");
+      toast("تحلیل و روتین ذخیره شد ✔️");
+    }
+    if(kind === "purchase"){
+      c.purchases.push({
+        name: String(fd.get("pname")||"").trim(),
+        tier: fd.get("ptier"),
+        qty: Math.max(1, Number(fd.get("pqty"))||1),
+        price: Math.max(0, Number(fd.get("pprice"))||0),
+        sizeMl: Math.max(0, Number(fd.get("psize"))||0),
+        doseMl: Math.max(0, Number(fd.get("pdose"))||0),
+        date: todayFa(), ts: Date.now(), pay: fd.get("ppay")
+      });
+      c.lastPurchaseTs = Date.now();
+      if(c.stage !== "روتین فعال") c.stage = "روتین فعال";
+      toast("خرید ثبت شد 🛍️ مجموع خرید مشتری: " + faMoney(clientTotal(c)));
+    }
+    if(kind === "installment"){
+      var total = Math.max(0, Number(fd.get("itotal"))||0);
+      var count = Math.max(1, Number(fd.get("icount"))||1);
+      var dueDays = Math.max(0, Number(fd.get("iduedays"))||30);
+      c.installment = { total: total, count: count, each: Math.round(total / count), paidCount: 0, due: String(fd.get("idue")||""), dueTs: Date.now() + dueDays * DAY, dueDays: dueDays, forWhat: String(fd.get("ifor")||"") };
+      toast("طرح اقساط ثبت شد: " + faNum(count) + " قسطِ " + faMoney(c.installment.each));
+    }
+    if(kind === "question"){ c.questions.push({ q: String(fd.get("qtext")||"").trim(), answer: "", date: todayFa() }); toast("سوال ثبت شد ❓"); }
+    if(kind === "answer"){
+      var idx = Number(form.getAttribute("data-idx"));
+      if(c.questions[idx]) c.questions[idx].answer = String(fd.get("atext")||"").trim();
+      toast("جواب ثبت شد 💬");
+    }
+    if(kind === "nobuy"){ c.noBuyReason = fd.get("reason"); if(c.stage === "گزارش فرستاده شد") c.stage = "هنوز نخریده"; toast("علت نخریدن ثبت شد"); }
+    if(kind === "refcredit"){ c.referralCredit = (Number(c.referralCredit)||0) + Math.max(0, Number(fd.get("amount"))||0); toast("اعتبار معرفی ثبت شد 🎁 مانده: " + faMoney(c.referralCredit)); }
+    renderAll();
+  });
+
+  ["search","filterStage","filterSkin"].forEach(function(id){
+    $(id).addEventListener("input", renderList);
+    $(id).addEventListener("change", renderList);
+  });
+
+  /* ---------- مودال ---------- */
+  var modalBack = $("modalBack");
+  function openModal(){ modalBack.classList.add("open"); setTimeout(function(){ $("fName").focus(); }, 60); }
+  function closeModal(){ modalBack.classList.remove("open"); }
+  $("btnNew").addEventListener("click", openModal);
+  $("btnCancel").addEventListener("click", closeModal);
+  modalBack.addEventListener("click", function(e){ if(e.target === modalBack) closeModal(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeModal(); });
+
+  $("newForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var concerns = [];
+    $("fConcerns").querySelectorAll("input:checked").forEach(function(cb){ concerns.push(cb.value); });
+    var id = ++seq;
+    var c = {
+      id: id,
+      name: $("fName").value.trim(),
+      phone: $("fPhone").value.trim(),
+      insta: $("fInsta").value.trim(),
+      city: $("fCity").value.trim(),
+      age: $("fAge").value.trim(),
+      stage: $("fStage").value,
+      source: $("fSource").value.trim(),
+      skin: $("fSkin").value,
+      hair: $("fHair").value,
+      concerns: concerns,
+      problem: $("fProblem").value.trim(),
+      allergy: $("fAllergy").value.trim(),
+      current: $("fCurrent").value.trim(),
+      formExtra: $("fFormExtra").value.trim(),
+      analysis: $("fAnalysis").value.trim(),
+      routineAm: $("fRoutineAm").value,
+      routinePm: $("fRoutinePm").value,
+      notes: $("fNotes").value.trim(),
+      createdAt: todayFa(), createdTs: Date.now(),
+      scores: {}, skinAge: "", priorities: [],
+      reportTs: null, lastPurchaseTs: null,
+      referralCode: "LD-" + (1000 + id), referralCredit: 0,
+      noBuyReason: "", followDone: [],
+      purchases: [], installment: null, questions: [], media: []
+    };
+    clients.unshift(c);
+    selectedId = c.id; activeTab = "report";
+    e.target.reset(); closeModal(); renderAll();
+    toast("پرونده " + c.name + " ساخته شد 🎉 حالا امتیازهای دستگاه رو تو زبانه گزارش وارد کن");
+    detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  loadState();
+  renderAll();
+})();
+</script>
+</body>
+</html>
